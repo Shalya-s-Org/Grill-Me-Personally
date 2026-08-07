@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grill Me Personally — AI-powered technical interview agent for AI Engineering cohort graduates">
+    <title>Grill Me Personally — AI Interview Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- ============ VIEW 1: Candidate Selection ============ -->
+    <div id="view-selection" class="view active">
+        <header class="selection-header">
+            <h1 class="logo">✨ Grill Me Personally</h1>
+            <p class="tagline">AI-Powered Technical Interview Agent</p>
+            <p class="subtitle">Select a candidate to begin their personalized mock interview</p>
+        </header>
+        <div id="candidate-grid" class="candidate-grid"></div>
+    </div>
+
+    <!-- ============ VIEW 2: Interview Chat ============ -->
+    <div id="view-interview" class="view">
+        <header class="interview-header">
+            <button id="btn-back" class="btn-icon" aria-label="Go back">← Back</button>
+            <div class="header-center">
+                <span class="interview-icon">🎤</span>
+                <span id="interview-candidate-name" class="header-name">Interview</span>
+            </div>
+            <div id="timer" class="timer">00:00</div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="progress-text" class="progress-text">Q 0/8 · Topics 0/4</div>
+        </div>
+
+        <div id="chat-area" class="chat-area">
+            <!-- Messages injected here -->
+        </div>
+
+        <div class="input-area">
+            <textarea id="chat-input" class="chat-input" placeholder="Type your answer..." rows="1"></textarea>
+            <button id="btn-send" class="btn-send" aria-label="Send message">
+                <span class="send-icon">▶</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ VIEW 3: Feedback Dashboard ============ -->
+    <div id="view-feedback" class="view">
+        <header class="feedback-header">
+            <span class="feedback-icon">📊</span>
+            <h2>Interview Complete</h2>
+            <p id="feedback-candidate-name" class="feedback-name"></p>
+        </header>
+
+        <div class="feedback-content">
+            <div id="feedback-summary" class="feedback-card summary-card">
+                <h3>Overall Summary</h3>
+                <p id="summary-text"></p>
+            </div>
+
+            <div class="feedback-columns">
+                <div class="feedback-column">
+                    <h3 class="column-title strengths-title">✅ Strengths</h3>
+                    <div id="strengths-list" class="feedback-list"></div>
+                </div>
+                <div class="feedback-column">
+                    <h3 class="column-title gaps-title">⚠️ Areas to Improve</h3>
+                    <div id="gaps-list" class="feedback-list"></div>
+                </div>
+            </div>
+
+            <div class="study-section">
+                <h3 class="column-title study-title">📚 Recommended Study</h3>
+                <div id="study-list" class="feedback-list"></div>
+            </div>
+
+            <div class="feedback-actions">
+                <button id="btn-retry" class="btn-cta btn-retry">🔄 Interview Again</button>
+                <button id="btn-pick" class="btn-cta btn-pick">Pick Another Candidate</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
